@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The String of Power</title>
+<meta name="description" content="A political thriller visual novel set in the Philippines, about the corruption we sign off on and the people who feed it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1012;--ink:#F5F6F7;--mu:#A1A6AE;--ac:#C8283A;--lg:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));--lgs:inset 0 1px 0 rgba(255,255,255,.35),0 18px 42px rgba(0,0,0,.4);--hl:0 0 0 1px rgba(255,255,255,.09);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* ambient motifs: hanging strings + stage spotlight + ripples, each at 6-8% */
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 42% at 72% 28%,rgba(200,40,58,.08),transparent 70%),radial-gradient(ellipse 55% 45% at 72% 26%,rgba(245,246,247,.07),transparent 70%),repeating-radial-gradient(circle at 72% 34%,transparent 0 58px,rgba(245,246,247,.06) 58px 59px),repeating-linear-gradient(90deg,rgba(245,246,247,.07) 0 1px,transparent 1px 88px);-webkit-mask-image:linear-gradient(#000 35%,transparent 95%);mask-image:linear-gradient(#000 35%,transparent 95%)}
+.lg{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.32)}
+#dk{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.32);position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:2px;padding:6px;border-radius:9999px;max-width:calc(100vw - 24px);white-space:nowrap;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#dk::-webkit-scrollbar{display:none}
+#dk a{flex:none;color:var(--ink);text-decoration:none;font:500 13px "Plus Jakarta Sans",system-ui,sans-serif;padding:9px 14px;border:0;border-radius:9999px;background:none;cursor:pointer;transition:background .2s,transform .25s var(--ease)}
+#dk a{position:relative;z-index:1;color:var(--mu)}#dk a:hover,#dk a.on,#dk .b{color:var(--ink)}#ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:9999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .45s var(--ease),width .45s var(--ease);pointer-events:none}@media(prefers-reduced-motion:reduce){#ind{transition:none}}#dk .b{font-weight:700;padding-right:16px;letter-spacing:-.01em}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}section{padding:110px 0}
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(44px,5.2vw,76px);font-weight:700;line-height:.98;letter-spacing:-.04em}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:700;line-height:1.04;letter-spacing:-.035em;margin-bottom:18px;max-width:18ch}h2 em{font-style:normal;color:var(--ac)}
+h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+p,.mu{color:var(--mu);max-width:38ch}p+p{margin-top:14px}
+.sub{font-size:clamp(18px,2vw,22px);letter-spacing:-.02em;margin:22px 0 12px;max-width:30ch}
+.bt{white-space:nowrap;flex:none;display:inline-flex;align-items:center;font:600 15px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:14px 26px;border:0;border-radius:9999px;cursor:pointer;margin:20px 10px 0 0;transition:transform .25s var(--ease)}
+.bt:hover{transform:translateY(-2px)}.bt:active,#dk a:active{transform:scale(.97)}.bt.p{background:var(--ac);color:#fff;box-shadow:0 10px 26px rgba(200,40,58,.35)}.bt.g{background:none;box-shadow:var(--hl)}
+.panel{border-radius:28px;padding:28px}.cv{display:block;width:100%;height:auto;border-radius:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}p+.rw{margin-top:34px}.rw:last-of-type{border-bottom:1px solid rgba(255,255,255,.08)}
+.rw b{display:block;font-weight:600}.rw .mu{font-size:14px}
+.st{flex:none;padding:6px 14px;border-radius:9999px;box-shadow:var(--hl);font-size:13px;color:var(--mu);white-space:nowrap}.st.on{background:var(--ac);color:#fff;box-shadow:none}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:30px}dt{font-size:12px;color:var(--mu);letter-spacing:.04em}dd{font-weight:600;margin:2px 0 0}
+.rd{border-bottom:1px solid rgba(200,40,58,.6);cursor:help}
+/* desk demo */
+.desk{position:relative;max-width:580px;margin:40px auto 0;overflow:hidden}
+.mk,#mt{font-variant-numeric:tabular-nums}.mk{display:flex;justify-content:space-between;color:var(--mu);font-size:13px}.mt{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:16px 0 4px}
+.mb{height:10px;border-radius:9999px;margin:22px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}.mb b{display:block;height:100%;width:40%;background:var(--ac);border-radius:9999px;transition:width .5s}
+.acts{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none}.acts::-webkit-scrollbar{display:none}.desk .bt{margin:0}#mm{margin-top:20px;min-height:3em}
+#ms{position:absolute;right:28px;top:26px;font-weight:700;letter-spacing:.08em;font-size:13px;opacity:0;transition:opacity .3s}#ms.go{opacity:1}
+.dead{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;background:rgba(14,16,18,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}.over .dead{display:flex}.dead b{font-size:32px;letter-spacing:-.03em;color:var(--ac)}
+.note{white-space:nowrap;padding:12px 20px;border-radius:9999px;box-shadow:var(--hl);background:rgba(255,255,255,.04);font-size:14px;color:var(--ink)}.notes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.q{font-size:64px;font-weight:700;letter-spacing:-.04em;color:var(--ac);line-height:1;margin-bottom:12px}#nm{font:600 15px ui-monospace,Menlo,monospace;color:var(--ac);margin:8px 0}
+footer{padding:50px 0 70px;color:var(--mu);font-size:14px;text-align:center}footer a{color:var(--ink)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.two,.g3{grid-template-columns:1fr}section{padding:80px 0}.hero{padding-top:100px}dl{grid-template-columns:1fr}.rw{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head><body><div id="bg" aria-hidden="true"></div>
+<nav id="dk" class="lg" aria-label="Main"><i id="ind"></i><a class="b" href="#top">The String of Power</a><a href="#about">About</a><a href="#desk">Play</a><a href="#problem">The problem</a><a href="#characters">Characters</a><a href="#board">Board</a><a href="#project">Status</a></nav>
+
+<header class="hero" id="top"><div class="w two"><div>
+<h1>The String of Power</h1><div class="sub">You were never elected. You were placed.</div>
+<p>A political thriller visual novel set in the Philippines, about the corruption we sign off on and the people who feed it.</p>
+<a class="bt p" href="#desk">Play the demo</a><a class="bt g" href="#about">About the game</a></div>
+<div class="panel lg"><canvas id="pp" class="cv" width="520" height="560" aria-label="A puppet on strings that follows your cursor"></canvas></div></div></header>
+
+
+<section id="about"><div class="w two"><div class="rv"><h2>You are the president. <em>You were placed there.</em></h2>
+<p>As a child you were adopted by a powerful family and raised for one purpose: to hold the highest office. On your first morning in it, <span class="rd" tabindex="0">a stranger</span> tells you the truth. The Puppeteers <span class="rd" tabindex="0">created the corruption that runs the country</span>, and now they run you.</p></div>
+<div class="panel lg rv"><dl><div><dt>Genre</dt><dd>Political thriller, visual novel</dd></div><div><dt>Setting</dt><dd>The Philippines</dd></div><div><dt>You play</dt><dd>A president who was never elected</dd></div><div><dt>Structure</dt><dd>Six days, each split into morning and night</dd></div><div><dt>Endings</dt><dd>Two</dd></div><div><dt>Status</dt><dd>C++ prototype built, visual novel in development</dd></div></dl></div></div>
+<div class="w"><div class="g3"><div class="panel lg rv"><h3>Morning</h3><p>The Puppeteers hand you a paper. Sign it, or refuse and pay for it.</p></div><div class="panel lg rv"><h3>Night</h3><p>Search hidden files, review security footage and follow the money to build your evidence.</p></div><div class="panel lg rv"><h3>Suspicion</h3><p>Every refusal raises it by 20. At 100, the Puppeteers have you killed.</p></div></div></div></section>
+<section id="desk"><div class="w"><h2 class="rv">The <em>desk.</em></h2><p class="rv">One decision from the game. Sign, or refuse and pay for it.</p>
+<div class="desk panel lg rv" id="dsk"><div class="mk"><span>Day 3, morning</span><span id="mt">Suspicion 40/100</span></div>
+<div class="mt">Paper: Flood-Control Budget</div><div class="mu">Funds for a flood project that exists only on paper.</div>
+<div class="mb"><b id="mbar"></b></div><div class="acts"><button class="bt p" id="sg">Sign</button><button class="bt g" id="rj">Reject (+20 suspicion)</button><button class="bt g" id="rs">Reset</button></div>
+<p id="mm">Try it. This is one decision from the game.</p><div id="ms"></div>
+<div class="dead"><b>Terminated</b><span class="mu">The Puppeteers do not forgive.</span><button class="bt p" id="rs2">Try again</button></div></div></div></section>
+
+<section id="problem"><div class="w"><h2 class="rv">Corruption is not only <em>inside the government.</em></h2>
+<p class="rv">We chose one problem and built the whole game around it. Each paper in the game is a pattern of corruption that people in the Philippines will recognize.</p>
+<div class="rw rv"><div><b>A friend placed in a public office</b><span class="mu">The appointment is a favor, not a qualification.</span></div></div>
+<div class="rw rv"><div><b>A flood project that exists only on paper</b><span class="mu">The money is spent. The project never is.</span></div></div>
+<div class="rw rv"><div><b>A road priced at triple its cost</b><span class="mu">The difference goes to the people who set the price.</span></div></div>
+<div class="rw rv"><div><b>A hospital bid won by its owner</b><span class="mu">The winning company belongs to the person choosing the winner.</span></div></div>
+<p class="rv" style="margin-top:28px">It is a disease that <span class="rd" tabindex="0">corrupt people feed and cultivate</span>. It keeps spreading until someone refuses to be part of it.</p></div></section>
+
+<section id="characters"><div class="w"><h2 class="rv">Who you <em>will meet.</em></h2><div class="g3">
+<div class="panel lg rv"><svg viewBox="0 0 240 200" style="width:100%;border-radius:20px;display:block;margin-bottom:16px" role="img" aria-label="Silhouette of the president with strings attached to his shoulders"><g><path d="M30 200c4-52 36-70 70-76l20 14 20-14c34 6 66 24 70 76z" fill="#050405"/><path d="M104 126l16 40 16-40z" fill="#d9d2c3"/><path d="M118 138h4l3 22-5 12-5-12z" fill="#C8283A"/><ellipse cx="120" cy="80" rx="30" ry="38" fill="#050405"/></g><path d="M78 132L70 0M162 132L170 0M120 42V0" stroke="#F5F6F7" stroke-width="1" opacity=".5"/></svg><h3>The president</h3><p>Placed, not elected. Raised from childhood to hold the office, and now holding a pen he does not control.</p></div>
+<div class="panel lg rv"><canvas id="pc" class="cv" width="240" height="200" style="margin-bottom:16px" aria-label="A Puppeteer with a face of moving lines"></canvas><h3>The Puppeteers</h3><div id="nm">P#p%e7&amp;#r</div><p>Their faces are hidden behind black shapes and restless lines. Even their name will not stay readable.</p></div>
+<div class="panel lg rv"><div class="q">?</div><h3>More to be revealed</h3><p>Not everyone in this story can be trusted, and not everyone is who they seem.</p></div></div></div></section>
+
+<section id="board"><div class="w"><h2 class="rv">The president&rsquo;s <em>board.</em></h2><p class="rv">Each night he pins what he finds. Some of it is still unclear.</p>
+<div class="panel lg rv" style="margin-top:34px"><div class="notes" style="margin-top:0"><span class="note">A ledger of names behind a false panel</span><span class="note">Security log: the missing hours</span><span class="note">Payments through three empty companies</span><span class="note">A cabinet that stays locked</span><span class="note" style="color:var(--ac);font-weight:700">?</span></div></div></div></section>
+
+<section id="project"><div class="w"><h2 class="rv">A school project, <em>built in stages.</em></h2><p class="rv">The String of Power began as a story about corruption and grew into a game. This site is part of presenting it.</p>
+<div class="rw rv"><b>Story and dialogue</b><span class="st">Done</span></div><div class="rw rv"><b>Text prototype in C++</b><span class="st">Done</span></div><div class="rw rv"><b>This website</b><span class="st on">Live</span></div><div class="rw rv"><b>Visual novel with original art</b><span class="st">In development</span></div></div></section>
+<footer><div class="w">The String of Power is a work of fiction set in the Philippines. <a href="#top">Back to top</a></div></footer>
+
+<script>
+const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// hero puppet (physics + cursor)
+const pp=$('pp'),g=pp.getContext('2d');let pm=0,av=0,pv=0;
+pp.addEventListener('pointermove',e=>{const r=pp.getBoundingClientRect();pm=cl((e.clientX-r.left)/r.width*520-260,-200,200)});pp.addEventListener('pointerleave',()=>pm=0);
+new IntersectionObserver(e=>av=e[0].isIntersecting).observe(pp);
+const R=[[0,225],[-50,282],[50,282],[0,372],[-92,350],[92,350],[-44,490],[44,490]],P=R.map(r=>({x:260+r[0],y:r[1],ox:260+r[0],oy:r[1]}));
+const C=[[0,1],[0,2],[1,2],[1,3],[2,3],[1,4],[2,5],[3,6],[3,7],[6,7]].map(([a,b])=>[a,b,Math.hypot(R[a][0]-R[b][0],R[a][1]-R[b][1])]);
+function pd(t){const a=Math.sin(t*.9)*.2+pm/260*.55,bx=260+Math.sin(t*.6)*24+pm*.45,sa=Math.sin(a)*85,K=[.09,.06,.06,.012,.07,.07,.006,.006],O=[0,0,0,0,-sa,sa,0,0];
+P.forEach((p,i)=>{const vx=(p.x-p.ox)*.97,vy=(p.y-p.oy)*.97;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+.35;if(K[i]){p.x+=(bx+R[i][0]-p.x)*K[i];p.y+=(R[i][1]+O[i]-p.y)*K[i]}});
+for(let k=0;k<4;k++)C.forEach(([i,j,l])=>{const A=P[i],B=P[j],ex=B.x-A.x,ey=B.y-A.y,d=Math.hypot(ex,ey)||1,f=(d-l)/d*.5;A.x+=ex*f;A.y+=ey*f;B.x-=ex*f;B.y-=ey*f});
+const ca=Math.cos(a),sn=Math.sin(a),an=u=>[bx+u*85*ca,60+u*85*sn];g.clearRect(0,0,520,560);
+let gr=g.createRadialGradient(260,260,10,260,300,300);gr.addColorStop(0,'rgba(200,40,58,.38)');gr.addColorStop(1,'rgba(200,40,58,0)');g.fillStyle=gr;g.fillRect(0,0,520,560);
+g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(P[3].x,528,70,10,0,0,6.3);g.fill();
+g.strokeStyle='rgba(245,246,247,.6)';g.lineWidth=1;[[0,0],[1,-.4],[2,.4],[4,-1],[5,1]].forEach(([i,u])=>{const q=an(u);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(P[i].x,P[i].y-(i?0:28));g.stroke()});
+g.save();g.shadowColor='#C8283A';g.shadowBlur=16;g.fillStyle=g.strokeStyle='#050405';g.lineCap='round';g.lineJoin='round';
+const L=(i,j,w)=>{g.lineWidth=w;g.beginPath();g.moveTo(P[i].x,P[i].y);g.lineTo(P[j].x,P[j].y);g.stroke()};
+L(1,4,15);L(2,5,15);L(3,6,22);L(3,7,22);[6,7].forEach(i=>{g.beginPath();g.ellipse(P[i].x+(i-6.5)*12,P[i].y+4,17,8,0,0,6.3);g.fill()});
+g.beginPath();g.moveTo(P[1].x-6,P[1].y-8);g.lineTo(P[2].x+6,P[2].y-8);g.lineTo(P[3].x+24,P[3].y+4);g.lineTo(P[3].x-24,P[3].y+4);g.closePath();g.fill();
+g.lineWidth=14;g.beginPath();g.moveTo(P[0].x,P[0].y+10);g.lineTo((P[1].x+P[2].x)/2,(P[1].y+P[2].y)/2-6);g.stroke();
+g.beginPath();g.arc(P[0].x,P[0].y,28,0,6.3);g.fill();[4,5].forEach(i=>{g.beginPath();g.arc(P[i].x,P[i].y,9,0,6.3);g.fill()});g.shadowBlur=0;
+const mx=(P[1].x+P[2].x)/2,my=(P[1].y+P[2].y)/2;g.fillStyle='#d9d2c3';g.beginPath();g.moveTo(mx-13,my-8);g.lineTo(mx+13,my-8);g.lineTo(mx,my+36);g.fill();
+g.fillStyle='#C8283A';g.beginPath();g.moveTo(mx-4,my+6);g.lineTo(mx+4,my+6);g.lineTo(mx+6,my+44);g.lineTo(mx,my+52);g.lineTo(mx-6,my+44);g.fill();g.restore();
+g.save();g.strokeStyle='#050405';g.lineWidth=11;g.lineCap='round';const l=an(-1),r=an(1);g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(r[0],r[1]);g.stroke();g.lineWidth=16;g.beginPath();g.moveTo(bx,40);g.lineTo(bx,76);g.stroke();g.restore()}
+// puppeteer face of restless lines
+const pc=$('pc'),x=pc.getContext('2d');new IntersectionObserver(e=>pv=e[0].isIntersecting).observe(pc);
+function pq(t){x.clearRect(0,0,240,200);const gr=x.createRadialGradient(120,90,8,120,110,150);gr.addColorStop(0,'rgba(200,40,58,.4)');gr.addColorStop(1,'rgba(14,16,18,.9)');x.fillStyle=gr;x.fillRect(0,0,240,200);
+x.fillStyle='#050405';x.beginPath();x.moveTo(42,200);x.lineTo(58,130);x.quadraticCurveTo(120,100,182,130);x.lineTo(198,200);x.fill();
+x.fillStyle='#c9c9c9';x.beginPath();x.moveTo(105,128);x.lineTo(135,128);x.lineTo(120,170);x.fill();
+const hy=78;x.fillStyle='#000';x.beginPath();x.ellipse(120,hy,37,48,0,0,6.3);x.fill();x.save();x.beginPath();x.ellipse(120,hy,35,46,0,0,6.3);x.clip();x.lineWidth=2;
+for(let j=0;j<7;j++){x.strokeStyle=j%2?'#C8283A':'#8d8d8d';x.beginPath();for(let k=-40;k<=40;k+=4){const yy=hy-42+j*14+Math.sin(k*.28+t*4+j*2)*(5+3*Math.sin(t*2+j));k==-40?x.moveTo(120+k,yy):x.lineTo(120+k,yy)}x.stroke()}x.restore()}
+function fr(n){const t=n/1e3;if(av)pd(t);if(pv)pq(t);requestAnimationFrame(fr)}requestAnimationFrame(fr);
+setInterval(()=>{if(pv)$('nm').textContent='P#p%e7&#r'.split('').map(c=>Math.random()<.06?'@#%&*7$'[Math.random()*7|0]:c).join('')},120);
+// desk demo
+let sus=40;const mm=$('mm'),ms=$('ms'),dsk=$('dsk'),mb=$('mbar');
+const ss=()=>{mb.style.width=sus+'%';$('mt').textContent='Suspicion '+sus+'/100'};
+const st=(t,c)=>{ms.textContent=t;ms.style.color=c;ms.classList.remove('go');void ms.offsetWidth;ms.classList.add('go')};
+$('sg').onclick=()=>{if(sus>=100)return;st('APPROVED','#7fb08a');mm.textContent='You sign. The ink dries, and so does something inside you.'};
+$('rj').onclick=()=>{if(sus>=100)return;sus=Math.min(100,sus+20);ss();st('REJECTED','#C8283A');
+if(sus>=100){mm.textContent='Suspicion reached 100. The Puppeteers had you killed.';setTimeout(()=>dsk.classList.add('over'),450)}else mm.textContent='\u201CRejecting us? We will remember this.\u201D'};
+const rst=()=>{sus=40;ss();dsk.classList.remove('over');ms.classList.remove('go');mm.textContent='Try it. This is one decision from the game.'};$('rs').onclick=rst;$('rs2').onclick=rst;
+
+// nav scroll-spy with sliding pill
+const dk=$('dk'),ind=$('ind'),lk=[...dk.querySelectorAll('a')],ids=lk.map(a=>a.getAttribute('href').slice(1));let cur=-1;
+function spy(){let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<=innerHeight*.4)k=i});if(k!==cur){cur=k;lk.forEach((a,i)=>a.classList.toggle('on',i==k));const a=lk[k];ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)';dk.scrollTo({left:a.offsetLeft-dk.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{cur=-1;spy()});spy();document.fonts&&document.fonts.ready.then(()=>{cur=-1;spy()});
+</script></body></html>
